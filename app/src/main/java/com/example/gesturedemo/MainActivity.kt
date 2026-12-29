@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    PointerInputDrag(modifier)
+    ScrollableModifier(modifier)
 }
 
 @Preview(showBackground = true)
@@ -180,6 +180,35 @@ fun PointerInputDrag(modifier: Modifier = Modifier) {
                         yOffset += distance.y
                     }
                 }
+        )
+    }
+}
+
+@Composable
+fun ScrollableModifier(modifier: Modifier = Modifier) {
+
+    var offset by remember {
+        mutableStateOf(0f)
+    }
+
+    Box(
+        modifier
+            .fillMaxSize()
+            .scrollable(
+                orientation = Orientation.Vertical,
+                state = rememberScrollableState { distance ->
+                    offset += distance
+                    distance
+                }
+            )
+    ) {
+        Box(
+            modifier = Modifier
+                .size(90.dp)
+                .offset {
+                    IntOffset(0, offset.roundToInt())
+                }
+                .background(Color.Red)
         )
     }
 }
