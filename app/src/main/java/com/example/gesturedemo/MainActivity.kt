@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ScrollModifiers(modifier)
+    MultiTouchDemo(modifier)
 }
 
 @Preview(showBackground = true)
@@ -233,6 +233,37 @@ fun ScrollModifiers(modifier: Modifier = Modifier) {
             contentDescription = "Vacation",
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.size(600.dp)
+        )
+    }
+}
+
+//масштабирование двумя пальцами
+@Composable
+fun MultiTouchDemo(modifier: Modifier = Modifier) {
+
+    var scale by remember {
+        mutableStateOf(1f)
+    }
+
+    val state = rememberTransformableState {
+            scaleChange, _, _ ->
+
+        scale *= scaleChange
+    }
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Box(
+            Modifier
+                .graphicsLayer(
+                    scaleX = scale,
+                    scaleY = scale
+                )
+                .transformable(state = state)
+                .background(Color.Blue)
+                .size(100.dp)
         )
     }
 }
