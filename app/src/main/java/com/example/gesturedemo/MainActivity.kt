@@ -44,7 +44,67 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    MultiTouchDemo(modifier)
+
+    var selected by remember { mutableIntStateOf(0) }
+
+    val demos = listOf(
+        "Click",
+        "Tap / Press",
+        "Drag",
+        "Pointer Drag",
+        "Scrollable",
+        "Image Scroll",
+        "MultiTouch"
+    )
+
+    Column(
+        modifier = modifier.fillMaxSize()
+    ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            demos.forEachIndexed { index, name ->
+
+                Button(
+                    onClick = {
+                        selected = index
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (selected == index) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.secondary
+                        }
+                    )
+                ) {
+                    Text(name)
+                }
+            }
+        }
+
+        HorizontalDivider()
+
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            when (selected) {
+                0 -> ClickDemo()
+                1 -> TapPressDemo()
+                2 -> DragDemo()
+                3 -> PointerInputDrag()
+                4 -> ScrollableModifier()
+                5 -> ScrollModifiers()
+                6 -> MultiTouchDemo()
+            }
+        }
+    }
 }
 
 @Preview(showBackground = true)
@@ -301,6 +361,7 @@ fun ScrollModifiers(modifier: Modifier = Modifier) {
 //    }
 //}
 
+//вращение+масштабирование
 @Composable
 fun MultiTouchDemo(modifier: Modifier = Modifier) {
 
