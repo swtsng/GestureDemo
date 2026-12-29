@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ScrollableModifier(modifier)
+    ScrollModifiers(modifier)
 }
 
 @Preview(showBackground = true)
@@ -55,6 +55,7 @@ fun MainScreenPreview() {
     }
 }
 
+//клик
 @Composable
 fun ClickDemo(modifier: Modifier = Modifier) {
 
@@ -79,6 +80,7 @@ fun ClickDemo(modifier: Modifier = Modifier) {
     )
 }
 
+//клики статус
 @Composable
 fun TapPressDemo(modifier: Modifier = Modifier) {
 
@@ -123,6 +125,7 @@ fun TapPressDemo(modifier: Modifier = Modifier) {
     }
 }
 
+//перетаскивание горизонтально
 @Composable
 fun DragDemo(modifier: Modifier = Modifier) {
 
@@ -149,6 +152,7 @@ fun DragDemo(modifier: Modifier = Modifier) {
     }
 }
 
+//перетаскивание в любых направлениях
 @Composable
 fun PointerInputDrag(modifier: Modifier = Modifier) {
 
@@ -184,6 +188,7 @@ fun PointerInputDrag(modifier: Modifier = Modifier) {
     }
 }
 
+//перетаскивание вертикально - скроллбар
 @Composable
 fun ScrollableModifier(modifier: Modifier = Modifier) {
 
@@ -209,6 +214,25 @@ fun ScrollableModifier(modifier: Modifier = Modifier) {
                     IntOffset(0, offset.roundToInt())
                 }
                 .background(Color.Red)
+        )
+    }
+}
+
+//перетаскивание изображения в квадрате
+@Composable
+fun ScrollModifiers(modifier: Modifier = Modifier) {
+
+    Box(
+        modifier = modifier
+            .size(200.dp)
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState())
+    ) {
+        Image(
+            painter = painterResource(R.drawable.vacation),
+            contentDescription = "Vacation",
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.size(600.dp)
         )
     }
 }
